@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src=""></script>
+    <title>Klaukol-evento</title>
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" href="img/KLAUKOL-favicon.png" sizes="32x32" />
+
+    <!--Estilos de página-->
+        
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+
+</head>
+<body class="body-juego">
+    <audio autoplay muted>   <!--  loop  -->
+        <source src="audio-video/AUDIO-Cancha.mp3" type="audio/mpeg">
+    </audio>
+
+    <main>
+        <section id="inicio" class="mostrar">
+             <div id="countdowntimer" class="reloj">
+                20:00
+            </div>
+
+            <div id="iniciar-audio" class="mostrar">
+                <p><button id="responder-iniciar" onclick="reproducir_sonido();">RESPONDER</button></p>
+            </div>
+
+            <div id="preguntas" class="preguntas ocultar">
+                <p id="frase1"></p>
+            </div>
+
+            <div id="respuestas" class="respuestas ocultar">
+                <button id="falso"><img src="img/falso.png" alt=""></button>
+                <button id="verdadero" ><img src="img/verdadero.png" alt=""></button>
+            </div>
+        </section>
+
+        <section id="video-correcto" class="ocultar">
+            <video id="videoCorrecto" style="width: 100vw; height: 100vh;" >
+                <source src="audio-video/Correcto_con_sonido.mp4" type="video/mp4"></source>
+                Lo sentimos. Este vídeo no puede ser reproducido en tu navegador.
+            </video>
+        </section>
+
+        <section id="video-incorrecto" class="ocultar">
+            <video id="videoIncorrecto" style="width: 100vw; height: 100vh;" >
+                <source src="audio-video/Incorrecto_con-sonido.mp4" type="video/mp4"></source>
+                Lo sentimos. Este vídeo no puede ser reproducido en tu navegador.
+            </video>
+        </section>
+        <section id="popupSinTiempo">
+            <div > <br> <p>¡Te quedaste sin tiempo!</p></div>
+        </section>
+
+    </main>
+
+
+    <!--Script de página-->
+
+    <script src="js/juego.js"></script>
+
+    <script>
+            const song = new Audio("audio-video/AUDIO-Cancha.mp3");
+            function reproducir_sonido() {
+                song.play();
+                // setTimeout(reproducir_sonido(), 11000);
+            }
+
+    </script>
+
+</body>
+</html>
